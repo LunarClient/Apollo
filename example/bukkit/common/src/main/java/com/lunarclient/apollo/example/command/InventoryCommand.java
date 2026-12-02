@@ -60,6 +60,12 @@ public class InventoryCommand implements CommandExecutor {
                 break;
             }
 
+            case "givedurabilityitems": {
+                inventoryExample.customDurabilityExample(player);
+                player.sendMessage("Giving custom durability items...");
+                break;
+            }
+
             case "displaymenu": {
                 inventoryExample.displayMenuLayoutExample(player);
                 player.sendMessage("Displaying menu layout buttons...");
@@ -113,6 +119,7 @@ public class InventoryCommand implements CommandExecutor {
 
     private void sendUsage(Player player) {
         player.sendMessage("Usage: /inventory giveItems");
+        player.sendMessage("Usage: /inventory giveDurabilityItems");
         player.sendMessage("Usage: /inventory displayMenu");
         player.sendMessage("Usage: /inventory displayHub");
         player.sendMessage("Usage: /inventory displayMinigame");
