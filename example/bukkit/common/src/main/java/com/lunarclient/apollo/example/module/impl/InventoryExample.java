@@ -25,14 +25,18 @@ package com.lunarclient.apollo.example.module.impl;
 
 import com.lunarclient.apollo.example.module.NMSExample;
 import com.lunarclient.apollo.example.util.ItemUtil;
+import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-public abstract class InventoryExample extends NMSExample {
+public abstract class InventoryExample extends NMSExample implements Listener {
 
     public boolean inventoryModuleExample(Player player) {
         if (this.isOneEight()) {
@@ -113,6 +117,72 @@ public abstract class InventoryExample extends NMSExample {
         inventory.setItem(33, ItemUtil.addTag(hideHighlightItem, "hide_slot_highlight", true));
 
         player.openInventory(inventory);
+    }
+
+    public void customDurabilityExample(Player player) {
+        if (this.isOneEight()) {
+            this.customDurabilityNMSExample(player);
+        } else {
+            this.customDurabilityCommandExample(player);
+        }
+    }
+
+    public void customDurabilityCommandExample(Player player) {
+        player.performCommand("give @s minecraft:diamond_chestplate[minecraft:custom_data={lunar:{max_durability:5000,durability:4200}}] 1");
+        player.performCommand("give @s minecraft:diamond_sword[minecraft:damage=400,minecraft:custom_data={lunar:{max_durability:5000}}] 1");
+    }
+
+    public void customDurabilityNMSExample(Player player) {
+        ItemStack chestplate = ItemUtil.itemWithName(
+            Material.DIAMOND_CHESTPLATE,
+            ChatColor.AQUA.toString() + ChatColor.BOLD + "CUSTOM DURABILITY"
+        );
+
+        chestplate = ItemUtil.addTag(chestplate, "max_durability", 5000);
+        chestplate = ItemUtil.addTag(chestplate, "durability", 5000);
+
+        ItemStack sword = ItemUtil.itemWithName(
+            Material.DIAMOND_SWORD,
+            ChatColor.GREEN.toString() + ChatColor.BOLD + "DERIVED DURABILITY"
+        );
+
+        sword = ItemUtil.addTag(sword, "max_durability", 5000);
+
+        player.getInventory().addItem(chestplate, sword);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onCustomDurabilityItemDamage(PlayerItemDamageEvent event) {
+        ItemStack item = event.getItem();
+        int maxDurability = ItemUtil.getIntTag(item, "max_durability", -1);
+
+        // Items without a valid tag keep their vanilla durability
+        if (maxDurability < 1) {
+            return;
+        }
+
+        int durability = ItemUtil.getIntTag(item, "durability", -1);
+
+        if (durability == -1) {
+            // Derived durability: scale the damage so the item lasts for max_durability uses
+            double damage = event.getDamage() * (double) item.getType().getMaxDurability() / maxDurability;
+            int wholeDamage = (int) damage;
+            boolean roundUp = ThreadLocalRandom.current().nextDouble() < damage - wholeDamage;
+
+            event.setDamage(roundUp ? wholeDamage + 1 : wholeDamage);
+            return;
+        }
+
+        // Exact durability: the tag counts down instead of the vanilla damage
+        int remaining = durability - event.getDamage();
+        if (remaining < 0) {
+            // Out of durability, let vanilla break the item
+            event.setDamage(item.getType().getMaxDurability() + 1);
+            return;
+        }
+
+        event.setCancelled(true);
+        ItemUtil.setIntTag(item, "durability", remaining);
     }
 
     public abstract void displayMenuLayoutExample(Player viewer);

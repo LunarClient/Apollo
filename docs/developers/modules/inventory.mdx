@@ -14,6 +14,8 @@ The inventory module allows you to create customizable and professional user int
   - Ability to copy to clipboard.
   - Ability to hide item tooltips.
   - Ability to hide slot highlighting.
+- Add custom NBT tags to items to display a custom durability in Armor Status, the durability bar and the tooltip.
+  - Ability to set the maximum and remaining durability, or derive the remaining durability from the vanilla damage.
 - Display clickable inventory buttons in two fixed-size boxes on each side of the player inventory.
   - Ability to mix adventure components and icons inside a single button.
   - Ability to customize the button shape, size, position, colors and hover colors.
@@ -178,6 +180,180 @@ public final class ItemUtil {
     private ItemUtil() {
     }
 
+}
+```
+
+</Tab>
+
+</Tabs>
+
+## Custom Item Durability
+
+Give an item a custom durability, which Lunar Client displays in place of its vanilla durability in the Armor Status mod and in the tooltip (F3+H). With `durability` set, the item's durability bar follows it as well. Only the display changes: your server still decides when the item breaks.
+
+- `max_durability` (required): the maximum durability, `1` or higher.
+- `durability` (optional): the remaining durability, clamped between `0` and `max_durability`.
+
+Without `durability`, Lunar Client scales the item's vanilla durability to `max_durability`, so the tag never needs to be updated. A diamond sword (`1561` durability) that has taken `400` damage displays `3719` with `max_durability:5000`. This only works on items that have vanilla durability and are not unbreakable; set `durability` on any other item. Prefer this for weapons and tools.
+
+<Callout type="info">
+  On 1.20.5+ servers you can use the vanilla `minecraft:max_damage` and `minecraft:damage` components instead,
+  which Armor Status displays for players on 1.20.5+.
+</Callout>
+
+### Sample Code
+Explore each integration by cycling through each tab, to find the best fit for your requirements and needs.
+
+<Tabs items={['Minecraft Commands', 'NBT (1.8)']}>
+
+<Tab>
+
+**Custom Durability (1.8 - 1.12)**
+
+`/give @p minecraft:diamond_chestplate 1 0 {lunar:{max_durability:5000,durability:4200}}`
+
+`/give @p minecraft:diamond_sword 1 400 {lunar:{max_durability:5000}}`
+
+**Custom Durability (1.13 - 1.20.4)**
+
+`/give @p minecraft:diamond_chestplate{lunar:{max_durability:5000,durability:4200}} 1`
+
+`/give @p minecraft:diamond_sword{Damage:400,lunar:{max_durability:5000}} 1`
+
+**Custom Durability (1.20.5+)**
+
+`/give @p minecraft:diamond_chestplate[minecraft:custom_data={lunar:{max_durability:5000,durability:4200}}] 1`
+
+`/give @p minecraft:diamond_sword[minecraft:damage=400,minecraft:custom_data={lunar:{max_durability:5000}}] 1`
+
+</Tab>
+
+<Tab>
+
+<Callout type="info">
+  This example is compatible only with Spigot 1.8.
+</Callout>
+
+**Item Creation**
+
+```java
+public void customDurabilityNMSExample(Player player) {
+    ItemStack chestplate = ItemUtil.itemWithName(
+        Material.DIAMOND_CHESTPLATE,
+        ChatColor.AQUA.toString() + ChatColor.BOLD + "CUSTOM DURABILITY"
+    );
+
+    chestplate = ItemUtil.addTag(chestplate, "max_durability", 5000);
+    chestplate = ItemUtil.addTag(chestplate, "durability", 5000);
+
+    ItemStack sword = ItemUtil.itemWithName(
+        Material.DIAMOND_SWORD,
+        ChatColor.GREEN.toString() + ChatColor.BOLD + "DERIVED DURABILITY"
+    );
+
+    sword = ItemUtil.addTag(sword, "max_durability", 5000);
+
+    player.getInventory().addItem(chestplate, sword);
+}
+```
+
+**Updating the Durability**
+
+The event is only called for items that have vanilla durability and are not unbreakable.
+
+```java
+@EventHandler(ignoreCancelled = true)
+public void onCustomDurabilityItemDamage(PlayerItemDamageEvent event) {
+    ItemStack item = event.getItem();
+    int maxDurability = ItemUtil.getIntTag(item, "max_durability", -1);
+
+    // Items without a valid tag keep their vanilla durability
+    if (maxDurability < 1) {
+        return;
+    }
+
+    int durability = ItemUtil.getIntTag(item, "durability", -1);
+
+    if (durability == -1) {
+        // Derived durability: scale the damage so the item lasts for max_durability uses
+        double damage = event.getDamage() * (double) item.getType().getMaxDurability() / maxDurability;
+        int wholeDamage = (int) damage;
+        boolean roundUp = ThreadLocalRandom.current().nextDouble() < damage - wholeDamage;
+
+        event.setDamage(roundUp ? wholeDamage + 1 : wholeDamage);
+        return;
+    }
+
+    // Exact durability: the tag counts down instead of the vanilla damage
+    int remaining = durability - event.getDamage();
+    if (remaining < 0) {
+        // Out of durability, let vanilla break the item
+        event.setDamage(item.getType().getMaxDurability() + 1);
+        return;
+    }
+
+    event.setCancelled(true);
+    ItemUtil.setIntTag(item, "durability", remaining);
+}
+```
+
+**Helper Methods**
+
+Add these to the `ItemUtil` class above.
+
+```java
+private static final Field HANDLE = handleField();
+
+public static int getIntTag(ItemStack item, String key, int fallback) {
+    NBTTagCompound tag = tag(item);
+    if (tag == null) {
+        return fallback;
+    }
+
+    NBTTagCompound lunarTag = tag.getCompound("lunar");
+
+    // 99 matches any numeric tag
+    return lunarTag.hasKeyOfType(key, 99) ? lunarTag.getInt(key) : fallback;
+}
+
+public static void setIntTag(ItemStack item, String key, int value) {
+    NBTTagCompound tag = tag(item);
+    if (tag == null) {
+        return;
+    }
+
+    // Items created from the same Bukkit ItemStack share their "lunar" tag, so the change is made on a copy
+    NBTTagCompound lunarTag = (NBTTagCompound) tag.getCompound("lunar").clone();
+    lunarTag.setInt(key, value);
+    tag.set("lunar", lunarTag);
+}
+
+// The tag of the server's own item, null if the item has no "lunar" tag
+private static NBTTagCompound tag(ItemStack item) {
+    if (!(item instanceof CraftItemStack)) {
+        return null;
+    }
+
+    try {
+        net.minecraft.server.v1_8_R3.ItemStack nmsItem = (net.minecraft.server.v1_8_R3.ItemStack) HANDLE.get(item);
+        if (nmsItem == null || !nmsItem.hasTag() || !nmsItem.getTag().hasKeyOfType("lunar", 10)) {
+            return null;
+        }
+
+        return nmsItem.getTag();
+    } catch (IllegalAccessException e) {
+        return null;
+    }
+}
+
+private static Field handleField() {
+    try {
+        Field field = CraftItemStack.class.getDeclaredField("handle");
+        field.setAccessible(true);
+        return field;
+    } catch (NoSuchFieldException e) {
+        throw new IllegalStateException(e);
+    }
 }
 ```
 

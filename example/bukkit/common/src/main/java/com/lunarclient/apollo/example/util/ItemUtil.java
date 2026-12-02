@@ -67,6 +67,61 @@ public final class ItemUtil {
         return item;
     }
 
+    public static int getIntTag(ItemStack item, String key, int fallback) {
+        // NBTTagCompound tag = tag(item);
+        // if (tag == null) {
+        // return fallback;
+        // }
+        //
+        // NBTTagCompound lunarTag = tag.getCompound("lunar");
+        //
+        // // 99 matches any numeric tag
+        // return lunarTag.hasKeyOfType(key, 99) ? lunarTag.getInt(key) : fallback;
+        return fallback;
+    }
+
+    public static void setIntTag(ItemStack item, String key, int value) {
+        // NBTTagCompound tag = tag(item);
+        // if (tag == null) {
+        // return;
+        // }
+        //
+        // // Items created from the same Bukkit ItemStack share their "lunar" tag, so the change is made on a copy
+        // NBTTagCompound lunarTag = (NBTTagCompound) tag.getCompound("lunar").clone();
+        // lunarTag.setInt(key, value);
+        // tag.set("lunar", lunarTag);
+    }
+
+    // private static final Field HANDLE = handleField();
+    //
+    // // The tag of the server's own item, null if the item has no "lunar" tag
+    // private static NBTTagCompound tag(ItemStack item) {
+    // if (!(item instanceof CraftItemStack)) {
+    // return null;
+    // }
+    //
+    // try {
+    // net.minecraft.server.v1_8_R3.ItemStack nmsItem = (net.minecraft.server.v1_8_R3.ItemStack) HANDLE.get(item);
+    // if (nmsItem == null || !nmsItem.hasTag() || !nmsItem.getTag().hasKeyOfType("lunar", 10)) {
+    // return null;
+    // }
+    //
+    // return nmsItem.getTag();
+    // } catch (IllegalAccessException e) {
+    // return null;
+    // }
+    // }
+    //
+    // private static Field handleField() {
+    // try {
+    // Field field = CraftItemStack.class.getDeclaredField("handle");
+    // field.setAccessible(true);
+    // return field;
+    // } catch (NoSuchFieldException e) {
+    // throw new IllegalStateException(e);
+    // }
+    // }
+
     private ItemUtil() {
     }
 
