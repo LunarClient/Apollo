@@ -134,6 +134,30 @@ public final class ModToggleSneak {
         .build();
 
     /**
+     * Use a separate keybind for fly boost, allowing you to fly normally, and hold the keybind to fly faster.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> ENABLE_FLY_BOOST_KEYBIND = SimpleOption.<Boolean>builder()
+        .comment("Use a separate keybind for fly boost, allowing you to fly normally, and hold the keybind to fly faster.")
+        .node("toggle-sneak", "enable-fly-boost-keybind").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * Change the fly boost keybind to toggle on and off when pressed, instead of needing to hold it.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> TOGGLE_FLY_BOOST = SimpleOption.<Boolean>builder()
+        .comment("Change the fly boost keybind to toggle on and off when pressed, instead of needing to hold it.")
+        .node("toggle-sneak", "toggle-fly-boost").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
      * No documentation available.
      *
      * @since 1.0.0
