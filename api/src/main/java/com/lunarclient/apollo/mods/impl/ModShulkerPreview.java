@@ -27,10 +27,11 @@ import com.lunarclient.apollo.option.SimpleOption;
 import io.leangen.geantyref.TypeToken;
 
 /**
- * Display a preview of the shulker box directly from your inventory.
+ * No documentation available.
  *
  * @since 1.0.4
  */
+@Deprecated
 public final class ModShulkerPreview {
 
     /**
@@ -38,6 +39,7 @@ public final class ModShulkerPreview {
      *
      * @since 1.0.4
      */
+    @Deprecated
     public static final SimpleOption<Boolean> ENABLED = SimpleOption.<Boolean>builder()
         .node("shulker-preview", "enabled").type(TypeToken.get(Boolean.class))
         .defaultValue(true)
@@ -49,6 +51,7 @@ public final class ModShulkerPreview {
      *
      * @since 1.0.4
      */
+    @Deprecated
     public static final SimpleOption<Boolean> ALWAYS_PREVIEW = SimpleOption.<Boolean>builder()
         .node("shulker-preview", "always-preview").type(TypeToken.get(Boolean.class))
         .defaultValue(false)
@@ -60,6 +63,7 @@ public final class ModShulkerPreview {
      *
      * @since 1.0.4
      */
+    @Deprecated
     public static final SimpleOption<Boolean> COLORED_SHULKER_PREVIEW = SimpleOption.<Boolean>builder()
         .node("shulker-preview", "colored-shulker-preview").type(TypeToken.get(Boolean.class))
         .defaultValue(true)
