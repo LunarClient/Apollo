@@ -39,8 +39,8 @@ public void toggleArmorStatusExample(Player viewer, boolean value) {
         - Type: `Boolean`
         - Default: `true`
 
-- __`ROUNDED_CORNERS`__
-    - Config Key: `rounded-corners`
+- __`VANILLA_ROUNDED_CORNERS`__
+    - Config Key: `vanilla-rounded-corners`
     - Values
         - Type: `Boolean`
         - Default: `true`
@@ -108,6 +108,12 @@ public void toggleArmorStatusExample(Player viewer, boolean value) {
         - Type: `String`
         - Default: `#9F000000`
 
+- __`ROUNDED_CORNERS`__
+    - Config Key: `rounded-corners`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
 - __`SCALE`__
     - Config Key: `scale`
     - Values
@@ -160,6 +166,52 @@ public void toggleArmorStatusExample(Player viewer, boolean value) {
     - Values
         - Type: `Boolean`
         - Default: `true`
+
+- __`BREAK_ALERT_SUBTITLE`__
+    - Show a subtitle when an item's remaining durability is critically low
+    - Config Key: `break-alert-subtitle`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`BREAK_ALERT_DURATION`__
+    - How long the break alert subtitle stays on screen, in seconds
+    - Config Key: `break-alert-duration`
+    - Values
+        - Type: `Float`
+        - Default: `2.0F`
+        - Minimum: `0.5F`
+        - Maximum: `10.0F`
+
+- __`BREAK_ALERT_SCALE`__
+    - Config Key: `break-alert-scale`
+    - Values
+        - Type: `Float`
+        - Default: `1.0F`
+        - Minimum: `0.5F`
+        - Maximum: `3.0F`
+
+- __`BREAK_ALERT_COLOR`__
+    - Config Key: `break-alert-color`
+    - Values
+        - Type: `String`
+        - Default: `#FFFFFF55`
+
+- __`BREAK_ALERT_ARMOR_ONLY`__
+    - Only show break alerts for armor slots, not for held items
+    - Config Key: `break-alert-armor-only`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`BREAK_ALERT_THRESHOLD`__
+    - Alert when an item's remaining durability drops below this percentage
+    - Config Key: `break-alert-threshold`
+    - Values
+        - Type: `Integer`
+        - Default: `10`
+        - Minimum: `1`
+        - Maximum: `100`
 
 - __`NAME_TEXT_COLOR`__
     - Config Key: `name-text-color`

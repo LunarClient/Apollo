@@ -1,0 +1,17 @@
+# Server Command Config
+
+Allow the player to set a default allow/disallow preference for unrecognized chat commands.
+
+## Integration
+
+### How to toggle the mod
+
+```java
+public void toggleServerCommandConfigExample(Player viewer, boolean value) {
+    Optional<ApolloPlayer> apolloPlayerOpt = Apollo.getPlayerManager().getPlayer(viewer.getUniqueId());
+    apolloPlayerOpt.ifPresent(apolloPlayer -> this.modSettingModule.getOptions().set(apolloPlayer, ModServerCommandConfig.ENABLED, value));
+}
+```
+
+## Available options
+

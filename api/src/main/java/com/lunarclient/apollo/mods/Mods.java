@@ -42,6 +42,7 @@ import com.lunarclient.apollo.mods.impl.ModCooldowns;
 import com.lunarclient.apollo.mods.impl.ModCoordinates;
 import com.lunarclient.apollo.mods.impl.ModCps;
 import com.lunarclient.apollo.mods.impl.ModCrosshair;
+import com.lunarclient.apollo.mods.impl.ModCustomSkies;
 import com.lunarclient.apollo.mods.impl.ModDamageTint;
 import com.lunarclient.apollo.mods.impl.ModDayCounter;
 import com.lunarclient.apollo.mods.impl.ModDirectionHud;
@@ -72,6 +73,7 @@ import com.lunarclient.apollo.mods.impl.ModLightOverlay;
 import com.lunarclient.apollo.mods.impl.ModLighting;
 import com.lunarclient.apollo.mods.impl.ModLocatorBar;
 import com.lunarclient.apollo.mods.impl.ModMarkers;
+import com.lunarclient.apollo.mods.impl.ModMediaPlayer;
 import com.lunarclient.apollo.mods.impl.ModMemory;
 import com.lunarclient.apollo.mods.impl.ModMenuBlur;
 import com.lunarclient.apollo.mods.impl.ModMinimap;
@@ -103,12 +105,18 @@ import com.lunarclient.apollo.mods.impl.ModScoreboard;
 import com.lunarclient.apollo.mods.impl.ModScreenshot;
 import com.lunarclient.apollo.mods.impl.ModScrollableTooltips;
 import com.lunarclient.apollo.mods.impl.ModServerAddress;
+import com.lunarclient.apollo.mods.impl.ModServerBorders;
+import com.lunarclient.apollo.mods.impl.ModServerCommandConfig;
+import com.lunarclient.apollo.mods.impl.ModServerCustomNameplate;
+import com.lunarclient.apollo.mods.impl.ModServerHolograms;
 import com.lunarclient.apollo.mods.impl.ModShields;
 import com.lunarclient.apollo.mods.impl.ModShinyPots;
 import com.lunarclient.apollo.mods.impl.ModShulkerPreview;
 import com.lunarclient.apollo.mods.impl.ModSkyblock;
 import com.lunarclient.apollo.mods.impl.ModSnaplook;
 import com.lunarclient.apollo.mods.impl.ModSoundChanger;
+import com.lunarclient.apollo.mods.impl.ModSpeclook;
+import com.lunarclient.apollo.mods.impl.ModStickyNotes;
 import com.lunarclient.apollo.mods.impl.ModStopwatch;
 import com.lunarclient.apollo.mods.impl.ModTab;
 import com.lunarclient.apollo.mods.impl.ModTeamView;
@@ -117,6 +125,7 @@ import com.lunarclient.apollo.mods.impl.ModTimeChanger;
 import com.lunarclient.apollo.mods.impl.ModTitles;
 import com.lunarclient.apollo.mods.impl.ModTntCountdown;
 import com.lunarclient.apollo.mods.impl.ModToggleSneak;
+import com.lunarclient.apollo.mods.impl.ModTooltipPreview;
 import com.lunarclient.apollo.mods.impl.ModTotemCounter;
 import com.lunarclient.apollo.mods.impl.ModUhcOverlay;
 import com.lunarclient.apollo.mods.impl.ModViewAngles;
@@ -172,8 +181,9 @@ public final class Mods {
             ModChat.class,
             ModTab.class,
             ModNametag.class,
-            ModShulkerPreview.class,
+            ModTooltipPreview.class,
             ModScrollableTooltips.class,
+            ModItemCustomizer.class,
             ModParticleChanger.class,
             ModNickHider.class,
             ModCooldowns.class,
@@ -185,6 +195,7 @@ public final class Mods {
             ModCombo.class,
             ModReachDisplay.class,
             ModTimeChanger.class,
+            ModCustomSkies.class,
             ModServerAddress.class,
             ModSaturation.class,
             ModColorSaturation.class,
@@ -206,7 +217,9 @@ public final class Mods {
             Mod2dItems.class,
             ModBossbar.class,
             ModFreelook.class,
+            ModSpeclook.class,
             ModPvpInfo.class,
+            ModRewind.class,
             ModMarkers.class,
             ModSnaplook.class,
             ModTeamView.class,
@@ -219,15 +232,15 @@ public final class Mods {
             ModChunkBorders.class,
             ModSoundChanger.class,
             ModWaila.class,
+            ModKnockbackTrainer.class,
+            ModHypixelStats.class,
             ModHurtCam.class,
             ModTierTagger.class,
             ModDamageTint.class,
             ModMobSize.class,
             ModSkyblock.class,
-            ModItemCustomizer.class,
             ModHorseStats.class,
             ModOverlayMod.class,
-            ModRewind.class,
             ModAudioSubtitles.class,
             ModActionBar.class,
             ModShields.class,
@@ -235,14 +248,19 @@ public final class Mods {
             ModKillSounds.class,
             ModInventoryMod.class,
             ModF3Display.class,
+            ModStickyNotes.class,
             ModLocatorBar.class,
             ModGuiScale.class,
-            ModKnockbackTrainer.class,
-            ModHypixelStats.class,
             ModRadio.class,
+            ModMediaPlayer.class,
+            ModServerHolograms.class,
+            ModServerCustomNameplate.class,
+            ModServerBorders.class,
+            ModServerCommandConfig.class,
+            ModShulkerPreview.class,
             ModUhcOverlay.class,
-            ModSba.class,
-            ModNeu.class
+            ModNeu.class,
+            ModSba.class
         );
 
     private Mods() {

@@ -22,7 +22,7 @@ public void toggleChatExample(Player viewer, boolean value) {
         - Default: `true`
 
 - __`UNLIMITED_CHAT`__
-    - Choose whether or not you want to increase the message history in chat
+    - Keeps up to ~8k chat messages instead of 100. May increase RAM usage.
     - Config Key: `unlimited-chat`
     - Values
         - Type: `Boolean`
@@ -36,40 +36,6 @@ public void toggleChatExample(Player viewer, boolean value) {
 
 - __`LONG_CHAT_SINGLEPLAYER`__
     - Config Key: `long-chat-singleplayer`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`STACK_MESSAGES`__
-    - Choose whether or not you want to stack multiple of the same messages in chat
-    - Config Key: `stack-messages`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`STACK_MESSAGES_TIME_BASED`__
-    - Choose whether or not you want to stack multiple of the same messages in chat within a timeframe
-    - Config Key: `stack-messages-time-based`
-    - Values
-        - Type: `Boolean`
-        - Default: `true`
-
-- __`TIME_BASED_STACK_MESSAGES_TIMEFRAME`__
-    - Config Key: `time-based-stack-messages-timeframe`
-    - Values
-        - Type: `Integer`
-        - Default: `10`
-        - Minimum: `1`
-        - Maximum: `60`
-
-- __`CHAT_STACK_IGNORE_BLANK`__
-    - Config Key: `chat-stack-ignore-blank`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`CHAT_STACK_IGNORE_BREAK`__
-    - Config Key: `chat-stack-ignore-break`
     - Values
         - Type: `Boolean`
         - Default: `false`
@@ -101,6 +67,46 @@ public void toggleChatExample(Player viewer, boolean value) {
         - Type: `Boolean`
         - Default: `true`
 
+- __`STACK_MESSAGES`__
+    - Choose whether or not you want to stack multiple of the same messages in chat
+    - Config Key: `stack-messages`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_STACK_IGNORE_BLANK`__
+    - Config Key: `chat-stack-ignore-blank`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_STACK_IGNORE_BREAK`__
+    - Config Key: `chat-stack-ignore-break`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`STACK_MESSAGES_TIME_BASED`__
+    - Choose whether or not you want to stack multiple of the same messages in chat within a timeframe
+    - Config Key: `stack-messages-time-based`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`TIME_BASED_STACK_MESSAGES_TIMEFRAME`__
+    - Config Key: `time-based-stack-messages-timeframe`
+    - Values
+        - Type: `Integer`
+        - Default: `10`
+        - Minimum: `1`
+        - Maximum: `60`
+
+- __`CHAT_PING`__
+    - Config Key: `chat-ping`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
 - __`CHAT_PING_EXACT_MATCH`__
     - Requires the ping message to exactly contain your name.
 For example, if your name is Notch, this will ping on Notch but not Notch123.
@@ -122,27 +128,6 @@ For example, if your name is Notch, this will ping on Notch but not Notch123.
     - Values
         - Type: `Boolean`
         - Default: `false`
-
-- __`CHAT_EMOJI`__
-    - Adds emojis to chat. Shortcodes like :smile: autocomplete as you type, and emojis in messages show as colorful Twemoji.
-    - Config Key: `chat-emoji`
-    - Values
-        - Type: `Boolean`
-        - Default: `true`
-
-- __`CHAT_EMOJI_UNICODE_ONLY`__
-    - Shows emojis with Minecraft's built-in font instead of Twemoji images. Shortcodes the game font can't display are left as text.
-    - Config Key: `chat-emoji-unicode-only`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`CHAT_EMOJI_CONVERT_SHORTCODES`__
-    - Turns shortcodes like :skull: in other players' messages into emojis. When disabled, only emojis sent as actual characters are shown.
-    - Config Key: `chat-emoji-convert-shortcodes`
-    - Values
-        - Type: `Boolean`
-        - Default: `true`
 
 - __`COPY_CHAT`__
     - Copies the hovered chat message when holding the keybind and clicking.
@@ -205,6 +190,154 @@ If a single message has more than one image, press CTRL to cycle through them.
         - Minimum: `1`
         - Maximum: `10`
 
+- __`CHAT_TIMESTAMPS`__
+    - Show when chat messages were received
+    - Config Key: `chat-timestamps`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`HOVER_TIMESTAMPS`__
+    - Shows when a message was received when hovering over it
+    - Config Key: `hover-timestamps`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`MESSAGE_TIMESTAMPS`__
+    - Add a timestamp to chat messages
+    - Config Key: `message-timestamps`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`TIMESTAMP_ITALICS`__
+    - Makes the timestamp italics
+    - Config Key: `timestamp-italics`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`TIMESTAMP_BOLD`__
+    - Makes the timestamp bold
+    - Config Key: `timestamp-bold`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`SHOW_BRACKETS`__
+    - Adds square brackets around the timestamp
+    - Config Key: `show-brackets`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`TWELVE_HOUR_CLOCK`__
+    - Use a 12-hour clock, or a 24-hour clock if disabled
+    - Config Key: `twelve-hour-clock`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`SHOW_AM_PM`__
+    - Config Key: `show-am-pm`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`SHOW_SECONDS`__
+    - Config Key: `show-seconds`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_SEARCH`__
+    - Allows you to search messages in your chat.
+    - Config Key: `chat-search`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_SEARCH_KEYBIND_OUTSIDE_CHAT`__
+    - If enabled, the chat search keybind works when the chat is not open. If disabled, it only works when the chat is open.
+    - Config Key: `chat-search-keybind-outside-chat`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`CHAT_SEARCH_ONLY_SHOW_MATCHES`__
+    - Hides the messages that don't match the search from the chat while searching.
+    - Config Key: `chat-search-only-show-matches`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_SEARCH_DIM_OTHER_MESSAGES`__
+    - Config Key: `chat-search-dim-other-messages`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`CHAT_SEARCH_CASE_SENSITIVE`__
+    - Config Key: `chat-search-case-sensitive`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_SEARCH_OPERATORS`__
+    - Use & for and, | for or and ! for not, just like Inventory Search.
+    - Config Key: `chat-search-operators`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`CHAT_SEARCH_UNDERLINE_COLOR`__
+    - Config Key: `chat-search-underline-color`
+    - Values
+        - Type: `String`
+        - Default: `#FFFFFF55`
+
+- __`CHAT_SEARCH_BACKGROUND_COLOR`__
+    - Config Key: `chat-search-background-color`
+    - Values
+        - Type: `String`
+        - Default: `#66FFFF55`
+
+- __`CHAT_SEARCH_OVERRIDE_BUTTON_COLOR`__
+    - Config Key: `chat-search-override-button-color`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_SEARCH_BUTTON_COLOR`__
+    - Config Key: `chat-search-button-color`
+    - Values
+        - Type: `String`
+        - Default: `#80000000`
+
+- __`CHAT_PEEK_SCROLLING`__
+    - Lets you scroll the chat with the mouse wheel while the chat peek key is held.
+    - Config Key: `chat-peek-scrolling`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`CHAT_BACKGROUND_OPACITY`__
+    - Config Key: `chat-background-opacity`
+    - Values
+        - Type: `Float`
+        - Default: `1.0F`
+        - Minimum: `0.0F`
+        - Maximum: `1.0F`
+
+- __`INPUT_FIELD_OPACITY`__
+    - Config Key: `input-field-opacity`
+    - Values
+        - Type: `Float`
+        - Default: `5.0F`
+        - Minimum: `0.0F`
+        - Maximum: `10.0F`
+
 - __`CHAT_NAME_BOLD`__
     - Config Key: `chat-name-bold`
     - Values
@@ -235,22 +368,6 @@ If a single message has more than one image, press CTRL to cycle through them.
         - Type: `Boolean`
         - Default: `false`
 
-- __`CHAT_BACKGROUND_OPACITY`__
-    - Config Key: `chat-background-opacity`
-    - Values
-        - Type: `Float`
-        - Default: `1.0F`
-        - Minimum: `0.0F`
-        - Maximum: `1.0F`
-
-- __`INPUT_FIELD_OPACITY`__
-    - Config Key: `input-field-opacity`
-    - Values
-        - Type: `Float`
-        - Default: `5.0F`
-        - Minimum: `0.0F`
-        - Maximum: `10.0F`
-
 - __`STOP_PROFANE_MESSAGES`__
     - §aENABLED: §fCompletely hides filtered messages 
 §4DISABLED: §fReplaces filtered words with asterisks
@@ -258,50 +375,4 @@ If a single message has more than one image, press CTRL to cycle through them.
     - Values
         - Type: `Boolean`
         - Default: `false`
-
-- __`CHAT_TIMESTAMPS`__
-    - Config Key: `chat-timestamps`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`TIMESTAMP_ITALICS`__
-    - Makes the timestamp italics
-    - Config Key: `timestamp-italics`
-    - Values
-        - Type: `Boolean`
-        - Default: `true`
-
-- __`TIMESTAMP_BOLD`__
-    - Makes the timestamp bold
-    - Config Key: `timestamp-bold`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`TWELVE_HOUR_CLOCK`__
-    - Use a 12-hour clock, or a 24-hour clock if disabled
-    - Config Key: `twelve-hour-clock`
-    - Values
-        - Type: `Boolean`
-        - Default: `true`
-
-- __`SHOW_AM_PM`__
-    - Config Key: `show-am-pm`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`SHOW_SECONDS`__
-    - Config Key: `show-seconds`
-    - Values
-        - Type: `Boolean`
-        - Default: `false`
-
-- __`SHOW_BRACKETS`__
-    - Adds square brackets around the timestamp
-    - Config Key: `show-brackets`
-    - Values
-        - Type: `Boolean`
-        - Default: `true`
 
