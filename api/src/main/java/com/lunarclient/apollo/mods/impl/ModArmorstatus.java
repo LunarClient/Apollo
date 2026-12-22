@@ -82,10 +82,10 @@ public final class ModArmorstatus {
     /**
      * No documentation available.
      *
-     * @since 1.3.0
+     * @since %release_version%
      */
-    public static final SimpleOption<Boolean> ROUNDED_CORNERS = SimpleOption.<Boolean>builder()
-        .node("armorstatus", "rounded-corners").type(TypeToken.get(Boolean.class))
+    public static final SimpleOption<Boolean> VANILLA_ROUNDED_CORNERS = SimpleOption.<Boolean>builder()
+        .node("armorstatus", "vanilla-rounded-corners").type(TypeToken.get(Boolean.class))
         .defaultValue(true)
         .notifyClient()
         .build();
@@ -205,6 +205,17 @@ public final class ModArmorstatus {
     /**
      * No documentation available.
      *
+     * @since 1.3.0
+     */
+    public static final SimpleOption<Boolean> ROUNDED_CORNERS = SimpleOption.<Boolean>builder()
+        .node("armorstatus", "rounded-corners").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
      * @since 1.0.0
      */
     public static final NumberOption<Float> SCALE = NumberOption.<Float>number()
@@ -290,6 +301,79 @@ public final class ModArmorstatus {
         .comment("Don't show damage value on items that are unbreakable")
         .node("armorstatus", "hide-unbreakable-durability").type(TypeToken.get(Boolean.class))
         .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * Show a subtitle when an item's remaining durability is critically low.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> BREAK_ALERT_SUBTITLE = SimpleOption.<Boolean>builder()
+        .comment("Show a subtitle when an item's remaining durability is critically low")
+        .node("armorstatus", "break-alert-subtitle").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * How long the break alert subtitle stays on screen, in seconds.
+     *
+     * @since %release_version%
+     */
+    public static final NumberOption<Float> BREAK_ALERT_DURATION = NumberOption.<Float>number()
+        .comment("How long the break alert subtitle stays on screen, in seconds")
+        .node("armorstatus", "break-alert-duration").type(TypeToken.get(Float.class))
+        .min(0.5F).max(10.0F)
+        .defaultValue(2.0F)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final NumberOption<Float> BREAK_ALERT_SCALE = NumberOption.<Float>number()
+        .node("armorstatus", "break-alert-scale").type(TypeToken.get(Float.class))
+        .min(0.5F).max(3.0F)
+        .defaultValue(1.0F)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Color> BREAK_ALERT_COLOR = SimpleOption.<Color>builder()
+        .node("armorstatus", "break-alert-color").type(TypeToken.get(Color.class))
+        .defaultValue(new Color(255, 255, 85))
+        .notifyClient()
+        .build();
+
+    /**
+     * Only show break alerts for armor slots, not for held items.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> BREAK_ALERT_ARMOR_ONLY = SimpleOption.<Boolean>builder()
+        .comment("Only show break alerts for armor slots, not for held items")
+        .node("armorstatus", "break-alert-armor-only").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * Alert when an item's remaining durability drops below this percentage.
+     *
+     * @since %release_version%
+     */
+    public static final NumberOption<Integer> BREAK_ALERT_THRESHOLD = NumberOption.<Integer>number()
+        .comment("Alert when an item's remaining durability drops below this percentage")
+        .node("armorstatus", "break-alert-threshold").type(TypeToken.get(Integer.class))
+        .min(1).max(100)
+        .defaultValue(10)
         .notifyClient()
         .build();
 
