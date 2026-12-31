@@ -1,0 +1,43 @@
+# Tooltip Previews
+
+Display a preview of an item's contents directly from your inventory, in the item's tooltip.
+
+## Integration
+
+### How to toggle the mod
+
+```java
+public void toggleTooltipPreviewsExample(Player viewer, boolean value) {
+    Optional<ApolloPlayer> apolloPlayerOpt = Apollo.getPlayerManager().getPlayer(viewer.getUniqueId());
+    apolloPlayerOpt.ifPresent(apolloPlayer -> this.modSettingModule.getOptions().set(apolloPlayer, ModTooltipPreview.ENABLED, value));
+}
+```
+
+## Available options
+
+- __`ENABLED`__
+    - Config Key: `enabled`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`APPEND_PREVIEW_TO_TOOLTIP`__
+    - Show the preview inside the tooltip instead of replacing it, so the lore lines stay visible.
+    - Config Key: `append-preview-to-tooltip`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`COMPACT_PREVIEW`__
+    - Merge items of the same type into one slot and hide empty slots.
+    - Config Key: `compact-preview`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`ALWAYS_PREVIEW`__
+    - Config Key: `always-preview`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+

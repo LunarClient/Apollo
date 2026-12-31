@@ -1,0 +1,15 @@
+# name
+
+## Integration
+
+### How to toggle the mod
+
+```java
+public void togglenameExample(Player viewer, boolean value) {
+    Optional<ApolloPlayer> apolloPlayerOpt = Apollo.getPlayerManager().getPlayer(viewer.getUniqueId());
+    apolloPlayerOpt.ifPresent(apolloPlayer -> this.modSettingModule.getOptions().set(apolloPlayer, ModServerHolograms.ENABLED, value));
+}
+```
+
+## Available options
+

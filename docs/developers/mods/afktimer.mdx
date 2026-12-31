@@ -1,0 +1,213 @@
+# AFK Timer
+
+Shows how long you have been inactive.
+
+## Integration
+
+### How to toggle the mod
+
+```java
+public void toggleAFKTimerExample(Player viewer, boolean value) {
+    Optional<ApolloPlayer> apolloPlayerOpt = Apollo.getPlayerManager().getPlayer(viewer.getUniqueId());
+    apolloPlayerOpt.ifPresent(apolloPlayer -> this.modSettingModule.getOptions().set(apolloPlayer, ModAfkTimer.ENABLED, value));
+}
+```
+
+## Available options
+
+- __`ENABLED`__
+    - Config Key: `enabled`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`SHOW_HUD`__
+    - Config Key: `show-hud`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`SCALE`__
+    - Config Key: `scale`
+    - Values
+        - Type: `Float`
+        - Default: `1.0F`
+        - Minimum: `0.25F`
+        - Maximum: `5.0F`
+
+- __`AFK_HIDE_WHEN_ACTIVE`__
+    - Only show the timer once you are AFK
+    - Config Key: `afk-hide-when-active`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`AFK_THRESHOLD`__
+    - How long you have to be idle before the timer starts counting
+    - Config Key: `afk-threshold`
+    - Values
+        - Type: `Integer`
+        - Default: `30`
+        - Minimum: `5`
+        - Maximum: `600`
+
+- __`AFK_AUTO_AWAY`__
+    - Show friends you are Away while you are AFK. Only changes your status when you are Online
+    - Config Key: `afk-auto-away`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`AFK_ALERT`__
+    - Show a notification once you have been AFK for a while
+    - Config Key: `afk-alert`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`AFK_ALERT_MINUTES`__
+    - How long you have to be AFK before the alert
+    - Config Key: `afk-alert-minutes`
+    - Values
+        - Type: `Integer`
+        - Default: `1`
+        - Minimum: `1`
+        - Maximum: `120`
+
+- __`AFK_ALERT_MUSIC`__
+    - Play AFK music while you are AFK, and stop it when you are back. Adjust the volume with the Jukebox slider
+    - Config Key: `afk-alert-music`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`AFK_ALERT_MUSIC_VOLUME`__
+    - Config Key: `afk-alert-music-volume`
+    - Values
+        - Type: `Integer`
+        - Default: `50`
+        - Minimum: `0`
+        - Maximum: `100`
+
+- __`AFK_HURT_ALERT`__
+    - Play a sound and count your hits and hearts lost while AFK.
+    - Config Key: `afk-hurt-alert`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`AFK_DISCONNECT_ALERT`__
+    - Play a sound when you are kicked or disconnected while AFK.
+    - Config Key: `afk-disconnect-alert`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`AFK_DISCONNECT_REPEAT`__
+    - Keep playing the sound until you press a key or click
+    - Config Key: `afk-disconnect-repeat`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`AFK_DISCONNECT_REPEAT_SECONDS`__
+    - Config Key: `afk-disconnect-repeat-seconds`
+    - Values
+        - Type: `Float`
+        - Default: `2.0F`
+        - Minimum: `0.1F`
+        - Maximum: `3.0F`
+
+- __`TEXT_SHADOW`__
+    - Adds a shadow to text
+    - Config Key: `text-shadow`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`BRACKETS`__
+    - Config Key: `brackets`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`BRACKET_COLOR`__
+    - Config Key: `bracket-color`
+    - Values
+        - Type: `String`
+        - Default: `#FFFFFFFF`
+
+- __`BACKGROUND`__
+    - Config Key: `background`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`STATIC_BACKGROUND_WIDTH`__
+    - If this is disabled the background will change size with the text.
+    - Config Key: `static-background-width`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`STATIC_BACKGROUND_HEIGHT`__
+    - If this is disabled the background will change size with the text.
+    - Config Key: `static-background-height`
+    - Values
+        - Type: `Boolean`
+        - Default: `true`
+
+- __`BACKGROUND_WIDTH`__
+    - Config Key: `background-width`
+    - Values
+        - Type: `Integer`
+        - Default: `80`
+        - Minimum: `60`
+        - Maximum: `120`
+
+- __`BACKGROUND_HEIGHT`__
+    - Config Key: `background-height`
+    - Values
+        - Type: `Integer`
+        - Default: `18`
+        - Minimum: `10`
+        - Maximum: `22`
+
+- __`BORDER`__
+    - Config Key: `border`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`BORDER_THICKNESS`__
+    - Config Key: `border-thickness`
+    - Values
+        - Type: `Float`
+        - Default: `0.5F`
+        - Minimum: `0.5F`
+        - Maximum: `3.0F`
+
+- __`BORDER_COLOR`__
+    - Config Key: `border-color`
+    - Values
+        - Type: `String`
+        - Default: `#9F000000`
+
+- __`ROUNDED_CORNERS`__
+    - Config Key: `rounded-corners`
+    - Values
+        - Type: `Boolean`
+        - Default: `false`
+
+- __`BACKGROUND_COLOR`__
+    - Config Key: `background-color`
+    - Values
+        - Type: `String`
+        - Default: `#6F000000`
+
+- __`TEXT_COLOR`__
+    - Config Key: `text-color`
+    - Values
+        - Type: `String`
+        - Default: `#FFFFFFFF`
+

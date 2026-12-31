@@ -273,12 +273,12 @@ public final class ModLocatorBar {
         .build();
 
     /**
-     * Draw the waypoints on the xp bar instead of the locator bar.
+     * Draw the waypoints on the xp bar, or on the jump bar while riding, instead of the locator bar.
      *
      * @since 1.3.0
      */
     public static final SimpleOption<Boolean> USE_XP_BAR = SimpleOption.<Boolean>builder()
-        .comment("Draw the waypoints on the xp bar instead of the locator bar")
+        .comment("Draw the waypoints on the xp bar, or on the jump bar while riding, instead of the locator bar")
         .node("locator-bar", "use-xp-bar").type(TypeToken.get(Boolean.class))
         .defaultValue(false)
         .notifyClient()

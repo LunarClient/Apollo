@@ -26,6 +26,7 @@ package com.lunarclient.apollo.mods.impl;
 import com.lunarclient.apollo.option.NumberOption;
 import com.lunarclient.apollo.option.SimpleOption;
 import io.leangen.geantyref.TypeToken;
+import java.awt.Color;
 
 /**
  * Customize your chat options to your liking.
@@ -46,12 +47,12 @@ public final class ModChat {
         .build();
 
     /**
-     * Choose whether or not you want to increase the message history in chat.
+     * Keeps up to ~8k chat messages instead of 100. May increase RAM usage.
      *
      * @since 1.0.0
      */
     public static final SimpleOption<Boolean> UNLIMITED_CHAT = SimpleOption.<Boolean>builder()
-        .comment("Choose whether or not you want to increase the message history in chat")
+        .comment("Keeps up to ~8k chat messages instead of 100. May increase RAM usage.")
         .node("chat", "unlimited-chat").type(TypeToken.get(Boolean.class))
         .defaultValue(true)
         .notifyClient()
@@ -75,64 +76,6 @@ public final class ModChat {
      */
     public static final SimpleOption<Boolean> LONG_CHAT_SINGLEPLAYER = SimpleOption.<Boolean>builder()
         .node("chat", "long-chat-singleplayer").type(TypeToken.get(Boolean.class))
-        .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * Choose whether or not you want to stack multiple of the same messages in chat.
-     *
-     * @since 1.0.0
-     */
-    public static final SimpleOption<Boolean> STACK_MESSAGES = SimpleOption.<Boolean>builder()
-        .comment("Choose whether or not you want to stack multiple of the same messages in chat")
-        .node("chat", "stack-messages").type(TypeToken.get(Boolean.class))
-        .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * Choose whether or not you want to stack multiple of the same messages in chat within a timeframe.
-     *
-     * @since 1.1.8
-     */
-    public static final SimpleOption<Boolean> STACK_MESSAGES_TIME_BASED = SimpleOption.<Boolean>builder()
-        .comment("Choose whether or not you want to stack multiple of the same messages in chat within a timeframe")
-        .node("chat", "stack-messages-time-based").type(TypeToken.get(Boolean.class))
-        .defaultValue(true)
-        .notifyClient()
-        .build();
-
-    /**
-     * No documentation available.
-     *
-     * @since 1.1.8
-     */
-    public static final NumberOption<Integer> TIME_BASED_STACK_MESSAGES_TIMEFRAME = NumberOption.<Integer>number()
-        .node("chat", "time-based-stack-messages-timeframe").type(TypeToken.get(Integer.class))
-        .min(1).max(60)
-        .defaultValue(10)
-        .notifyClient()
-        .build();
-
-    /**
-     * No documentation available.
-     *
-     * @since 1.1.8
-     */
-    public static final SimpleOption<Boolean> CHAT_STACK_IGNORE_BLANK = SimpleOption.<Boolean>builder()
-        .node("chat", "chat-stack-ignore-blank").type(TypeToken.get(Boolean.class))
-        .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * No documentation available.
-     *
-     * @since 1.1.8
-     */
-    public static final SimpleOption<Boolean> CHAT_STACK_IGNORE_BREAK = SimpleOption.<Boolean>builder()
-        .node("chat", "chat-stack-ignore-break").type(TypeToken.get(Boolean.class))
         .defaultValue(false)
         .notifyClient()
         .build();
@@ -185,6 +128,75 @@ public final class ModChat {
         .build();
 
     /**
+     * Choose whether or not you want to stack multiple of the same messages in chat.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> STACK_MESSAGES = SimpleOption.<Boolean>builder()
+        .comment("Choose whether or not you want to stack multiple of the same messages in chat")
+        .node("chat", "stack-messages").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since 1.1.8
+     */
+    public static final SimpleOption<Boolean> CHAT_STACK_IGNORE_BLANK = SimpleOption.<Boolean>builder()
+        .node("chat", "chat-stack-ignore-blank").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since 1.1.8
+     */
+    public static final SimpleOption<Boolean> CHAT_STACK_IGNORE_BREAK = SimpleOption.<Boolean>builder()
+        .node("chat", "chat-stack-ignore-break").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * Choose whether or not you want to stack multiple of the same messages in chat within a timeframe.
+     *
+     * @since 1.1.8
+     */
+    public static final SimpleOption<Boolean> STACK_MESSAGES_TIME_BASED = SimpleOption.<Boolean>builder()
+        .comment("Choose whether or not you want to stack multiple of the same messages in chat within a timeframe")
+        .node("chat", "stack-messages-time-based").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since 1.1.8
+     */
+    public static final NumberOption<Integer> TIME_BASED_STACK_MESSAGES_TIMEFRAME = NumberOption.<Integer>number()
+        .node("chat", "time-based-stack-messages-timeframe").type(TypeToken.get(Integer.class))
+        .min(1).max(60)
+        .defaultValue(10)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_PING = SimpleOption.<Boolean>builder()
+        .node("chat", "chat-ping").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
      * Requires the ping message to exactly contain your name.For example, if your name is Notch, this will ping on Notch but not Notch123.
      *
      * @since 1.1.6
@@ -217,42 +229,6 @@ public final class ModChat {
         .comment("Looks up skins for chat senders that aren't in the tab list, like players on other servers of a network. Head detection may be less accurate.")
         .node("chat", "chat-heads-fetch-unknown").type(TypeToken.get(Boolean.class))
         .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * Adds emojis to chat. Shortcodes like :smile: autocomplete as you type, and emojis in messages show as colorful Twemoji.
-     *
-     * @since 1.2.9
-     */
-    public static final SimpleOption<Boolean> CHAT_EMOJI = SimpleOption.<Boolean>builder()
-        .comment("Adds emojis to chat. Shortcodes like :smile: autocomplete as you type, and emojis in messages show as colorful Twemoji.")
-        .node("chat", "chat-emoji").type(TypeToken.get(Boolean.class))
-        .defaultValue(true)
-        .notifyClient()
-        .build();
-
-    /**
-     * Shows emojis with Minecraft's built-in font instead of Twemoji images. Shortcodes the game font can't display are left as text.
-     *
-     * @since 1.2.9
-     */
-    public static final SimpleOption<Boolean> CHAT_EMOJI_UNICODE_ONLY = SimpleOption.<Boolean>builder()
-        .comment("Shows emojis with Minecraft's built-in font instead of Twemoji images. Shortcodes the game font can't display are left as text.")
-        .node("chat", "chat-emoji-unicode-only").type(TypeToken.get(Boolean.class))
-        .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * Turns shortcodes like :skull: in other players' messages into emojis. When disabled, only emojis sent as actual characters are shown.
-     *
-     * @since 1.2.9
-     */
-    public static final SimpleOption<Boolean> CHAT_EMOJI_CONVERT_SHORTCODES = SimpleOption.<Boolean>builder()
-        .comment("Turns shortcodes like :skull: in other players' messages into emojis. When disabled, only emojis sent as actual characters are shown.")
-        .node("chat", "chat-emoji-convert-shortcodes").type(TypeToken.get(Boolean.class))
-        .defaultValue(true)
         .notifyClient()
         .build();
 
@@ -354,6 +330,262 @@ public final class ModChat {
         .build();
 
     /**
+     * Show when chat messages were received.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> CHAT_TIMESTAMPS = SimpleOption.<Boolean>builder()
+        .comment("Show when chat messages were received")
+        .node("chat", "chat-timestamps").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * Shows when a message was received when hovering over it.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> HOVER_TIMESTAMPS = SimpleOption.<Boolean>builder()
+        .comment("Shows when a message was received when hovering over it")
+        .node("chat", "hover-timestamps").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * Add a timestamp to chat messages.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> MESSAGE_TIMESTAMPS = SimpleOption.<Boolean>builder()
+        .comment("Add a timestamp to chat messages")
+        .node("chat", "message-timestamps").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * Makes the timestamp italics.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> TIMESTAMP_ITALICS = SimpleOption.<Boolean>builder()
+        .comment("Makes the timestamp italics")
+        .node("chat", "timestamp-italics").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * Makes the timestamp bold.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> TIMESTAMP_BOLD = SimpleOption.<Boolean>builder()
+        .comment("Makes the timestamp bold")
+        .node("chat", "timestamp-bold").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * Adds square brackets around the timestamp.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> SHOW_BRACKETS = SimpleOption.<Boolean>builder()
+        .comment("Adds square brackets around the timestamp")
+        .node("chat", "show-brackets").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * Use a 12-hour clock, or a 24-hour clock if disabled.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> TWELVE_HOUR_CLOCK = SimpleOption.<Boolean>builder()
+        .comment("Use a 12-hour clock, or a 24-hour clock if disabled")
+        .node("chat", "twelve-hour-clock").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> SHOW_AM_PM = SimpleOption.<Boolean>builder()
+        .node("chat", "show-am-pm").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since 1.0.0
+     */
+    public static final SimpleOption<Boolean> SHOW_SECONDS = SimpleOption.<Boolean>builder()
+        .node("chat", "show-seconds").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * Allows you to search messages in your chat.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_SEARCH = SimpleOption.<Boolean>builder()
+        .comment("Allows you to search messages in your chat.")
+        .node("chat", "chat-search").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * If enabled, the chat search keybind works when the chat is not open. If disabled, it only works when the chat is open.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_SEARCH_KEYBIND_OUTSIDE_CHAT = SimpleOption.<Boolean>builder()
+        .comment("If enabled, the chat search keybind works when the chat is not open. If disabled, it only works when the chat is open.")
+        .node("chat", "chat-search-keybind-outside-chat").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * Hides the messages that don't match the search from the chat while searching.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_SEARCH_ONLY_SHOW_MATCHES = SimpleOption.<Boolean>builder()
+        .comment("Hides the messages that don't match the search from the chat while searching.")
+        .node("chat", "chat-search-only-show-matches").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_SEARCH_DIM_OTHER_MESSAGES = SimpleOption.<Boolean>builder()
+        .node("chat", "chat-search-dim-other-messages").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_SEARCH_CASE_SENSITIVE = SimpleOption.<Boolean>builder()
+        .node("chat", "chat-search-case-sensitive").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * Use & for and, | for or and ! for not, just like Inventory Search.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_SEARCH_OPERATORS = SimpleOption.<Boolean>builder()
+        .comment("Use & for and, | for or and ! for not, just like Inventory Search.")
+        .node("chat", "chat-search-operators").type(TypeToken.get(Boolean.class))
+        .defaultValue(true)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Color> CHAT_SEARCH_UNDERLINE_COLOR = SimpleOption.<Color>builder()
+        .node("chat", "chat-search-underline-color").type(TypeToken.get(Color.class))
+        .defaultValue(new Color(255, 255, 85))
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Color> CHAT_SEARCH_BACKGROUND_COLOR = SimpleOption.<Color>builder()
+        .node("chat", "chat-search-background-color").type(TypeToken.get(Color.class))
+        .defaultValue(new Color(255, 255, 85, 102))
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_SEARCH_OVERRIDE_BUTTON_COLOR = SimpleOption.<Boolean>builder()
+        .node("chat", "chat-search-override-button-color").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Color> CHAT_SEARCH_BUTTON_COLOR = SimpleOption.<Color>builder()
+        .node("chat", "chat-search-button-color").type(TypeToken.get(Color.class))
+        .defaultValue(new Color(0, 0, 0, 128))
+        .notifyClient()
+        .build();
+
+    /**
+     * Lets you scroll the chat with the mouse wheel while the chat peek key is held.
+     *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Boolean> CHAT_PEEK_SCROLLING = SimpleOption.<Boolean>builder()
+        .comment("Lets you scroll the chat with the mouse wheel while the chat peek key is held.")
+        .node("chat", "chat-peek-scrolling").type(TypeToken.get(Boolean.class))
+        .defaultValue(false)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since 1.0.0
+     */
+    public static final NumberOption<Float> CHAT_BACKGROUND_OPACITY = NumberOption.<Float>number()
+        .node("chat", "chat-background-opacity").type(TypeToken.get(Float.class))
+        .min(0.0F).max(1.0F)
+        .defaultValue(1.0F)
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
+     * @since 1.0.0
+     */
+    public static final NumberOption<Float> INPUT_FIELD_OPACITY = NumberOption.<Float>number()
+        .node("chat", "input-field-opacity").type(TypeToken.get(Float.class))
+        .min(0.0F).max(10.0F)
+        .defaultValue(5.0F)
+        .notifyClient()
+        .build();
+
+    /**
      * No documentation available.
      *
      * @since 1.1.9
@@ -409,30 +641,6 @@ public final class ModChat {
         .build();
 
     /**
-     * No documentation available.
-     *
-     * @since 1.0.0
-     */
-    public static final NumberOption<Float> CHAT_BACKGROUND_OPACITY = NumberOption.<Float>number()
-        .node("chat", "chat-background-opacity").type(TypeToken.get(Float.class))
-        .min(0.0F).max(1.0F)
-        .defaultValue(1.0F)
-        .notifyClient()
-        .build();
-
-    /**
-     * No documentation available.
-     *
-     * @since 1.0.0
-     */
-    public static final NumberOption<Float> INPUT_FIELD_OPACITY = NumberOption.<Float>number()
-        .node("chat", "input-field-opacity").type(TypeToken.get(Float.class))
-        .min(0.0F).max(10.0F)
-        .defaultValue(5.0F)
-        .notifyClient()
-        .build();
-
-    /**
      * ENABLED: Completely hides filtered messages DISABLED: Replaces filtered words with asterisks.
      *
      * @since 1.0.0
@@ -445,82 +653,40 @@ public final class ModChat {
         .build();
 
     /**
-     * No documentation available.
+     * Adds emojis to chat. Shortcodes like :smile: autocomplete as you type, and emojis in messages show as colorful Twemoji.
      *
-     * @since 1.0.0
+     * @since 1.2.9
      */
-    public static final SimpleOption<Boolean> CHAT_TIMESTAMPS = SimpleOption.<Boolean>builder()
-        .node("chat", "chat-timestamps").type(TypeToken.get(Boolean.class))
-        .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * Makes the timestamp italics.
-     *
-     * @since 1.0.0
-     */
-    public static final SimpleOption<Boolean> TIMESTAMP_ITALICS = SimpleOption.<Boolean>builder()
-        .comment("Makes the timestamp italics")
-        .node("chat", "timestamp-italics").type(TypeToken.get(Boolean.class))
+    @Deprecated
+    public static final SimpleOption<Boolean> CHAT_EMOJI = SimpleOption.<Boolean>builder()
+        .comment("Adds emojis to chat. Shortcodes like :smile: autocomplete as you type, and emojis in messages show as colorful Twemoji.")
+        .node("chat", "chat-emoji").type(TypeToken.get(Boolean.class))
         .defaultValue(true)
         .notifyClient()
         .build();
 
     /**
-     * Makes the timestamp bold.
+     * Shows emojis with Minecraft's built-in font instead of Twemoji images. Shortcodes the game font can't display are left as text.
      *
-     * @since 1.0.0
+     * @since 1.2.9
      */
-    public static final SimpleOption<Boolean> TIMESTAMP_BOLD = SimpleOption.<Boolean>builder()
-        .comment("Makes the timestamp bold")
-        .node("chat", "timestamp-bold").type(TypeToken.get(Boolean.class))
+    @Deprecated
+    public static final SimpleOption<Boolean> CHAT_EMOJI_UNICODE_ONLY = SimpleOption.<Boolean>builder()
+        .comment("Shows emojis with Minecraft's built-in font instead of Twemoji images. Shortcodes the game font can't display are left as text.")
+        .node("chat", "chat-emoji-unicode-only").type(TypeToken.get(Boolean.class))
         .defaultValue(false)
         .notifyClient()
         .build();
 
     /**
-     * Use a 12-hour clock, or a 24-hour clock if disabled.
+     * Turns shortcodes like :skull: in other players' messages into emojis. When disabled, only emojis sent as actual characters are shown.
      *
-     * @since 1.0.0
+     * @since 1.2.9
      */
-    public static final SimpleOption<Boolean> TWELVE_HOUR_CLOCK = SimpleOption.<Boolean>builder()
-        .comment("Use a 12-hour clock, or a 24-hour clock if disabled")
-        .node("chat", "twelve-hour-clock").type(TypeToken.get(Boolean.class))
-        .defaultValue(true)
-        .notifyClient()
-        .build();
-
-    /**
-     * No documentation available.
-     *
-     * @since 1.0.0
-     */
-    public static final SimpleOption<Boolean> SHOW_AM_PM = SimpleOption.<Boolean>builder()
-        .node("chat", "show-am-pm").type(TypeToken.get(Boolean.class))
-        .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * No documentation available.
-     *
-     * @since 1.0.0
-     */
-    public static final SimpleOption<Boolean> SHOW_SECONDS = SimpleOption.<Boolean>builder()
-        .node("chat", "show-seconds").type(TypeToken.get(Boolean.class))
-        .defaultValue(false)
-        .notifyClient()
-        .build();
-
-    /**
-     * Adds square brackets around the timestamp.
-     *
-     * @since 1.0.0
-     */
-    public static final SimpleOption<Boolean> SHOW_BRACKETS = SimpleOption.<Boolean>builder()
-        .comment("Adds square brackets around the timestamp")
-        .node("chat", "show-brackets").type(TypeToken.get(Boolean.class))
+    @Deprecated
+    public static final SimpleOption<Boolean> CHAT_EMOJI_CONVERT_SHORTCODES = SimpleOption.<Boolean>builder()
+        .comment("Turns shortcodes like :skull: in other players' messages into emojis. When disabled, only emojis sent as actual characters are shown.")
+        .node("chat", "chat-emoji-convert-shortcodes").type(TypeToken.get(Boolean.class))
         .defaultValue(true)
         .notifyClient()
         .build();

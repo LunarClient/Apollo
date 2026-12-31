@@ -95,6 +95,17 @@ public final class ModNametag {
     /**
      * No documentation available.
      *
+     * @since %release_version%
+     */
+    public static final SimpleOption<Color> NAMETAG_BACKGROUND_COLOR = SimpleOption.<Color>builder()
+        .node("nametag", "nametag-background-color").type(TypeToken.get(Color.class))
+        .defaultValue(new Color(0, 0, 0, 64))
+        .notifyClient()
+        .build();
+
+    /**
+     * No documentation available.
+     *
      * @since 1.0.0
      */
     public static final NumberOption<Float> NAMETAG_BACKGROUND_OPACITY = NumberOption.<Float>number()
